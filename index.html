@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FreelanceBoard – Kết nối Freelancer</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar navbar-expand-lg sticky-top" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+      <span class="brand-icon"><i class="bi bi-lightning-charge-fill"></i></span>
+      <span class="brand-text">Freelance<strong>Board</strong></span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-center gap-1">
+        <li class="nav-item"><a class="nav-link active" href="index.html"><i class="bi bi-grid-fill me-1"></i>Dịch vụ</a></li>
+        <li class="nav-item"><a class="nav-link" href="#freelancers-section"><i class="bi bi-people-fill me-1"></i>Freelancer</a></li>
+        <li class="nav-item ms-lg-3">
+          <a class="btn btn-accent btn-sm px-3" href="admin.html"><i class="bi bi-shield-lock me-1"></i>Admin</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero-section">
+  <div class="hero-bg-shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+  </div>
+  <div class="container position-relative">
+    <div class="row align-items-center min-vh-hero">
+      <div class="col-lg-7">
+        <span class="badge-pill mb-3"><i class="bi bi-stars me-1"></i>Nền tảng #1 Việt Nam</span>
+        <h1 class="hero-title">Tìm <span class="text-accent">Freelancer</span><br/>Chuyên nghiệp</h1>
+        <p class="hero-sub">Kết nối với hàng nghìn freelancer tài năng. Đăng yêu cầu, nhận báo giá, bắt đầu dự án ngay hôm nay.</p>
+        <div class="hero-search-bar">
+          <input type="text" id="heroSearch" class="form-control" placeholder="Tìm dịch vụ: thiết kế, lập trình, marketing…" />
+          <button class="btn btn-accent" id="heroSearchBtn"><i class="bi bi-search"></i></button>
+        </div>
+        <div class="hero-stats d-flex gap-4 mt-4">
+          <div class="stat-item"><strong id="statServices">—</strong><span>Dịch vụ</span></div>
+          <div class="stat-item"><strong id="statFreelancers">—</strong><span>Freelancer</span></div>
+          <div class="stat-item"><strong>100%</strong><span>Tin cậy</span></div>
+        </div>
+      </div>
+      <div class="col-lg-5 d-none d-lg-flex justify-content-center">
+        <div class="hero-illustration">
+          <div class="floating-card card-1"><i class="bi bi-palette-fill"></i> Design</div>
+          <div class="floating-card card-2"><i class="bi bi-code-slash"></i> Dev</div>
+          <div class="floating-card card-3"><i class="bi bi-megaphone-fill"></i> Marketing</div>
+          <div class="hero-circle">
+            <i class="bi bi-person-workspace"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FILTER BAR ===== -->
+<section class="filter-section py-4">
+  <div class="container">
+    <div class="filter-card shadow-sm">
+      <div class="row g-3 align-items-end">
+        <div class="col-12 col-sm-6 col-md-3">
+          <label class="form-label fw-semibold"><i class="bi bi-grid me-1"></i>Lĩnh vực</label>
+          <select class="form-select" id="filterCategory">
+            <option value="">Tất cả lĩnh vực</option>
+            <option value="Thiết kế">Thiết kế</option>
+            <option value="Lập trình">Lập trình</option>
+            <option value="Marketing">Marketing</option>
+            <option value="Viết lách">Viết lách</option>
+            <option value="Video">Video & Âm thanh</option>
+            <option value="Dữ liệu">Dữ liệu</option>
+          </select>
+        </div>
+        <div class="col-12 col-sm-6 col-md-3">
+          <label class="form-label fw-semibold"><i class="bi bi-currency-dollar me-1"></i>Mức giá tối đa</label>
+          <select class="form-select" id="filterPrice">
+            <option value="">Tất cả mức giá</option>
+            <option value="500000">Dưới 500K</option>
+            <option value="1000000">Dưới 1 triệu</option>
+            <option value="3000000">Dưới 3 triệu</option>
+            <option value="5000000">Dưới 5 triệu</option>
+          </select>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4">
+          <label class="form-label fw-semibold"><i class="bi bi-search me-1"></i>Tìm kiếm</label>
+          <input type="text" class="form-control" id="filterSearch" placeholder="Tên dịch vụ, mô tả…" />
+        </div>
+        <div class="col-12 col-sm-6 col-md-2">
+          <button class="btn btn-outline-secondary w-100" id="clearFilters">
+            <i class="bi bi-x-circle me-1"></i>Xóa lọc
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section class="services-section py-5" id="services-section">
+  <div class="container">
+    <div class="section-header d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h2 class="section-title">Dịch vụ nổi bật</h2>
+        <p class="text-muted mb-0">Khám phá các dịch vụ từ freelancer hàng đầu</p>
+      </div>
+      <span class="badge bg-accent-light text-accent" id="serviceCount">0 dịch vụ</span>
+    </div>
+
+    <!-- Loading Skeleton -->
+    <div id="servicesLoading" class="row g-4">
+      <div class="col-sm-6 col-lg-4" id="skeletonTemplate">
+        <div class="skeleton-card">
+          <div class="skeleton-img"></div>
+          <div class="skeleton-body">
+            <div class="skeleton-line w-75"></div>
+            <div class="skeleton-line w-50 mt-2"></div>
+            <div class="skeleton-line w-90 mt-2"></div>
+            <div class="skeleton-line w-40 mt-3"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Services Grid -->
+    <div id="servicesGrid" class="row g-4" style="display:none;"></div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="text-center py-5" style="display:none;">
+      <div class="empty-icon"><i class="bi bi-search"></i></div>
+      <h5 class="mt-3 text-muted">Không tìm thấy dịch vụ phù hợp</h5>
+      <p class="text-muted">Hãy thử thay đổi bộ lọc hoặc từ khóa tìm kiếm</p>
+      <button class="btn btn-outline-accent" id="resetFilters2">Xóa bộ lọc</button>
+    </div>
+
+    <!-- Error State -->
+    <div id="servicesError" class="alert alert-danger d-flex align-items-center gap-2" role="alert" style="display:none!important;">
+      <i class="bi bi-exclamation-triangle-fill"></i>
+      <span id="servicesErrorMsg">Không thể tải dữ liệu. Vui lòng thử lại.</span>
+      <button class="btn btn-sm btn-danger ms-auto" id="retryServices">Thử lại</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FREELANCERS ===== -->
+<section class="freelancers-section py-5 bg-light-alt" id="freelancers-section">
+  <div class="container">
+    <div class="section-header mb-4">
+      <h2 class="section-title">Freelancer hàng đầu</h2>
+      <p class="text-muted">Những chuyên gia được đánh giá cao nhất</p>
+    </div>
+    <div id="freelancersLoading" class="row g-3">
+      <!-- skeleton -->
+    </div>
+    <div id="freelancersGrid" class="row g-3" style="display:none;"></div>
+  </div>
+</section>
+
+<!-- ===== REQUEST FORM ===== -->
+<section class="request-section py-5" id="request-section">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="request-card shadow-sm">
+          <div class="request-card-header">
+            <h3><i class="bi bi-send-fill me-2"></i>Gửi yêu cầu thuê dịch vụ</h3>
+            <p class="mb-0 opacity-75">Điền thông tin để freelancer liên hệ lại với bạn</p>
+          </div>
+          <div class="request-card-body p-4">
+            <form id="requestForm" novalidate>
+              <div class="row g-3">
+                <div class="col-sm-6">
+                  <label class="form-label fw-semibold">Họ và tên <span class="text-danger">*</span></label>
+                  <input type="text" class="form-control" id="reqName" placeholder="" />
+                  <div class="invalid-feedback" id="reqNameError"></div>
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label fw-semibold">Email <span class="text-danger">*</span></label>
+                  <input type="email" class="form-control" id="reqEmail" placeholder="email@example.com" />
+                  <div class="invalid-feedback" id="reqEmailError"></div>
+                </div>
+                <div class="col-12">
+                  <label class="form-label fw-semibold">Dịch vụ quan tâm <span class="text-danger">*</span></label>
+                  <select class="form-select" id="reqService">
+                    <option value="">-- Chọn dịch vụ --</option>
+                  </select>
+                  <div class="invalid-feedback" id="reqServiceError"></div>
+                </div>
+                <div class="col-12">
+                  <label class="form-label fw-semibold">Mô tả yêu cầu <span class="text-danger">*</span></label>
+                  <textarea class="form-control" id="reqDesc" rows="4" placeholder="Mô tả chi tiết dự án, thời gian, ngân sách..."></textarea>
+                  <div class="invalid-feedback" id="reqDescError"></div>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn btn-accent btn-lg w-100" id="reqSubmitBtn">
+                    <span class="btn-text"><i class="bi bi-send me-2"></i>Gửi yêu cầu</span>
+                    <span class="btn-loading d-none"><span class="spinner-border spinner-border-sm me-2"></span>Đang gửi...</span>
+                  </button>
+                </div>
+              </div>
+            </form>
+            <!-- Toast Success -->
+            <div id="reqSuccess" class="alert alert-success mt-3 d-none" role="alert">
+              <i class="bi bi-check-circle-fill me-2"></i>Yêu cầu đã được gửi thành công! Chúng tôi sẽ liên hệ sớm.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer py-4">
+  <div class="container text-center">
+    <p class="mb-1"><span class="brand-text">Freelance<strong>Board</strong></span> &copy; 2025 — Nền tảng kết nối freelancer Việt Nam</p>
+    <p class="text-muted small mb-0">Built with Bootstrap 5 · Vanilla JS · jQuery · MockAPI</p>
+  </div>
+</footer>
+
+<!-- ===== FREELANCER MODAL ===== -->
+<div class="modal fade" id="freelancerModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content modal-custom">
+      <div class="modal-header border-0 pb-0">
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body text-center px-4 pb-4" id="freelancerModalBody">
+        <!-- dynamic -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SERVICE DETAIL MODAL ===== -->
+<div class="modal fade" id="serviceModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content modal-custom">
+      <div class="modal-header border-0">
+        <h5 class="modal-title fw-bold" id="serviceModalTitle">Chi tiết dịch vụ</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="serviceModalBody">
+        <!-- dynamic -->
+      </div>
+      <div class="modal-footer border-0">
+        <button class="btn btn-accent" id="serviceModalHireBtn">
+          <i class="bi bi-send me-1"></i>Thuê ngay
+        </button>
+        <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Đóng</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div id="mainToast" class="toast align-items-center" role="alert">
+    <div class="d-flex">
+      <div class="toast-body" id="mainToastBody"></div>
+      <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast"></button>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap 5 JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<!-- App Scripts -->
+<script src="js/api.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
